@@ -20,6 +20,7 @@ const SEED = path.join(__dirname, "codes.txt");
 const seedCodes = () => fs.existsSync(SEED) ? fs.readFileSync(SEED, "utf8").split(/\s+/).filter(Boolean).map(c => ({ code: c, note: "الدفعة الأولى", created: new Date().toISOString(), usedAt: null, revoked: false })) : [];
 if (!fs.existsSync(F.codes)) fs.writeFileSync(F.codes, JSON.stringify(seedCodes()));
 let codes = load(F.codes), accounts = load(F.accounts);
+let stats = fs.existsSync(path.join(DATA, "stats.json")) ? JSON.parse(fs.readFileSync(path.join(DATA, "stats.json"), "utf8")) : { days: {} };
 const write = (f, v) => { fs.writeFileSync(f + ".tmp", JSON.stringify(v, null, 1)); fs.renameSync(f + ".tmp", f); };
 // تخزين دائم اختياري في Supabase (جدول kv: key text primary key, value jsonb)
 const SB_KEY = process.env.SUPABASE_KEY || "", SB_URL = SB_KEY ? (process.env.SUPABASE_URL || "").replace(/\/$/, "") : "";
@@ -37,7 +38,7 @@ async function sbPush() {
   try {
     do {
       sbDirty = false;
-      const r = await fetch(SB_URL + "/rest/v1/kv?on_conflict=key", { method: "POST", headers: { ...sbH, Prefer: "resolution=merge-duplicates" }, body: JSON.stringify([{ key: "codes", value: codes }, { key: "accounts", value: accounts }]) });
+      const r = await fetch(SB_URL + "/rest/v1/kv?on_conflict=key", { method: "POST", headers: { ...sbH, Prefer: "resolution=merge-duplicates" }, body: JSON.stringify([{ key: "codes", value: codes }, { key: "accounts", value: accounts }, { key: "stats", value: stats }]) });
       if (!r.ok) console.error("Supabase save failed", r.status, await r.text());
     } while (sbDirty);
   } catch (e) { console.error("Supabase save error", e.message); }
@@ -47,6 +48,7 @@ const save = () => { if (SB_URL) sbPush(); else { write(F.codes, codes); write(F
 async function init() {
   if (!SB_URL) return;
   const o = await sbLoad();
+  if (o.stats) stats = o.stats;
   if (o.codes) { codes = o.codes; accounts = o.accounts || []; }
   else { codes = seedCodes(); accounts = []; await sbPush(); }
   console.log("Supabase: codes=" + codes.length + " accounts=" + accounts.length);
@@ -59,7 +61,7 @@ const newCode = () => { let c = ""; for (const b of crypto.randomBytes(12)) c +=
 const fmt = c => c.match(/.{1,4}/g).join("-");
 const page = f => fs.readFileSync(path.join(PUB, f));
 const ADS = /^ca-pub-\d{10,20}$/.test(process.env.ADSENSE_CLIENT || "") ? process.env.ADSENSE_CLIENT : "";
-const adPage = f => { const b = page(f); return ADS ? Buffer.from(b.toString().replace("</head>", '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + ADS + '" crossorigin="anonymous"></script></head>')) : b; };
+const adPage = f => { let b = page(f); if (GA_ID) b = Buffer.from(b.toString().replace("</head>", '<script async src="https://www.googletagmanager.com/gtag/js?id=' + GA_ID + '"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","' + GA_ID + '")</script></head>')); return ADS ? Buffer.from(b.toString().replace("</head>", '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + ADS + '" crossorigin="anonymous"></script></head>')) : b; };
 const hashPass = (p, salt) => crypto.scryptSync(p, salt, 32).toString("hex");
 const userKey = u => String(u || "").trim().toLowerCase();
 
@@ -97,9 +99,32 @@ const adminOk = req => {
 };
 const codeView = c => ({ code: fmt(c.code), note: c.note, created: c.created, usedBy: (accounts.find(a => a.code === c.code) || {}).user || null, usedAt: c.usedAt || null, revoked: !!c.revoked });
 
+
+// عدّاد زوّار بسيط بدون كوكيز: يحسب مشاهدات الصفحات وعدد الزوّار المختلفين في اليوم (بصمة مجهولة تتغيّر كل يوم)
+const GA_ID = /^G-[A-Z0-9]{6,14}$/.test(process.env.GA_ID || "") ? process.env.GA_ID : "";
+const dayKey = () => new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10);
+let statsTimer = null;
+function countVisit(req, url, ip) {
+  const ua = String(req.headers["user-agent"] || "");
+  if (/bot|crawl|spider|slurp|uptime|monitor|render|curl|wget|headless/i.test(ua)) return;
+  const d = dayKey(), day = stats.days[d] || (stats.days[d] = { views: 0, visitors: [], paths: {} });
+  day.views++; day.paths[url] = (day.paths[url] || 0) + 1;
+  const h = sha(d + ip + ua).slice(0, 12);
+  if (!day.visitors.includes(h)) day.visitors.push(h);
+  if (!statsTimer) statsTimer = setTimeout(() => { statsTimer = null; try { if (SB_URL) sbPush(); else write(path.join(DATA, "stats.json"), stats); } catch (e) {} }, 15000);
+}
+const statsPage = () => {
+  const ds = Object.keys(stats.days).sort().reverse().slice(0, 30);
+  const tot = ds.reduce((a, d) => a + stats.days[d].visitors.length, 0), views = ds.reduce((a, d) => a + stats.days[d].views, 0);
+  const rows = ds.map(d => { const x = stats.days[d]; return "<tr><td>" + d + "</td><td>" + x.visitors.length + "</td><td>" + x.views + "</td><td>" + Object.entries(x.paths).map(([p, n]) => p + " (" + n + ")").join(" ، ") + "</td></tr>"; }).join("");
+  return '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>إحصائيات</title><body style="font-family:system-ui;background:#10131c;color:#fff;padding:20px;direction:rtl"><h2>📊 إحصائيات استراحة أرينا</h2><p>آخر ٣٠ يوم: <b>' + tot + '</b> زائر (مجموع الأيام) • <b>' + views + '</b> مشاهدة</p><table border="1" cellpadding="8" style="border-collapse:collapse;border-color:#333"><tr><th>اليوم</th><th>زوّار</th><th>مشاهدات</th><th>الصفحات</th></tr>' + rows + '</table><p style="color:#9aa">ملاحظة: بدون Supabase الأرقام تُمسح لما السيرفر ينام ويصحى.</p></body>';
+};
+
 const server = http.createServer(async (req, res) => {
   const url = req.url.split("?")[0], ip = ipOf(req);
   try {
+    if (req.method === "GET" && ["/", "/index.html", "/play", "/daily", "/privacy"].includes(url)) countVisit(req, url, ip);
+    if (req.method === "GET" && url === "/stats") { const k = new URL(req.url, "http://x").searchParams.get("k") || ""; if (!ADMIN_KEY || sha(k) !== sha(ADMIN_KEY)) return send(res, 404, "not found", "text/plain"); return send(res, 200, statsPage(), "text/html; charset=utf-8"); }
     if (req.method === "GET" && (url === "/" || url === "/index.html")) {
       const s = sessionOf(req);
       return send(res, 200, s ? (isActive(s) ? page("game.html") : page("gate.html")) : adPage("home.html"), "text/html; charset=utf-8");
