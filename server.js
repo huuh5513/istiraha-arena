@@ -103,10 +103,11 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, s ? (isActive(s) ? page("game.html") : page("gate.html")) : page("home.html"), "text/html; charset=utf-8");
     }
     if (req.method === "GET" && url === "/play" && process.env.OPEN_PLAY !== "0") return send(res, 200, page("game.html"), "text/html; charset=utf-8");
+    if (req.method === "GET" && url === "/privacy") return send(res, 200, page("privacy.html"), "text/html; charset=utf-8");
     if (req.method === "GET" && url === "/daily") return send(res, 200, page("daily.html"), "text/html; charset=utf-8");
     if (req.method === "GET" && (url === "/logo.svg" || url === "/favicon.ico")) return send(res, 200, page("logo.svg"), "image/svg+xml");
     if (req.method === "GET" && url === "/robots.txt") return send(res, 200, "User-agent: *\nAllow: /\nDisallow: /admin\nSitemap: https://" + req.headers.host + "/sitemap.xml\n", "text/plain; charset=utf-8");
-    if (req.method === "GET" && url === "/sitemap.xml") return send(res, 200, '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://' + req.headers.host + '/</loc></url><url><loc>https://' + req.headers.host + '/daily</loc></url></urlset>', "application/xml");
+    if (req.method === "GET" && url === "/sitemap.xml") return send(res, 200, '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://' + req.headers.host + '/</loc></url><url><loc>https://' + req.headers.host + '/daily</loc></url><url><loc>https://' + req.headers.host + '/play</loc></url><url><loc>https://' + req.headers.host + '/privacy</loc></url></urlset>', "application/xml");
     if (req.method === "GET" && url === "/login") { const s = sessionOf(req); return send(res, 200, s && isActive(s) ? page("game.html") : page("gate.html"), "text/html; charset=utf-8"); }
     if (req.method === "GET" && url === "/admin") return send(res, 200, page("admin.html"), "text/html; charset=utf-8");
 
