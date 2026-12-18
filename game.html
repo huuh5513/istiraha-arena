@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>استراحة أرينا</title>
+<meta name="claude:search" content="موقع ألعاب جماعية بالعربي للجلسات والاستراحات، يشتغل بجوال واحد: برا السالفة، توب ١٠، المافيا، قول بس لا تقول، ولا كلمة، لوحة التحدي. بطاقات ملونة سميكة على خلفية داكنة، مؤقتات ونقاط وأدوار سرية. يشبه تطبيقات ألعاب الجلسات مثل سبايفول وتابو وتخمين الكلمات.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* خطة التصميم: ليل داكن، بطاقات ألوان صريحة بحواف سميكة وظل صلب، عنوان Lalezar وخط Readex للنص. عمود واحد للجوال. */
+:root{
+  --bg:#15121d; --cream:#f6efe2; --ink:#17131f; --muted:#a79fb8;
+  --yellow:#f4c542; --teal:#3fc3a8; --night:#2b2536; --violet:#7b61ff; --orange:#ff8a3d; --red:#e8513c;
+  --disp:"Lalezar","Readex Pro",sans-serif; --body:"Readex Pro",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0}
+html,body{background:var(--bg);color:var(--cream);font-family:var(--body);-webkit-tap-highlight-color:transparent}
+body{min-height:100vh;padding:max(16px,env(safe-area-inset-top)) 16px 40px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--cream);outline-offset:2px}
+h1,h2,h3{font-family:var(--disp);font-weight:400;text-wrap:balance}
+#app{max-width:480px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<style>
+.hero{padding:20px 4px 22px}
+.hero h1{font-size:46px;line-height:1.05}
+.hero p{color:var(--muted);margin-top:8px;font-size:15px;line-height:1.7}
+.list{display:flex;flex-direction:column;gap:20px}
+.tile{display:flex;align-items:center;gap:14px;width:100%;text-align:right;padding:18px 18px 18px 14px;border-radius:26px;border:3px solid var(--ink);background:var(--c);color:var(--ink);box-shadow:-6px 7px 0 #efe6d2;position:relative;transition:transform .12s}
+.tile:active{transform:translate(-2px,3px);box-shadow:-3px 4px 0 #efe6d2}
+.tile .tx{flex:1;min-width:0}
+.tile h2{font-size:30px;line-height:1.1}
+.tile p{font-size:14px;line-height:1.6;margin-top:4px;opacity:.88}
+.tile svg{width:78px;height:78px;flex:none}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{border:2px solid currentColor;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:600}
+.foot{color:var(--muted);font-size:12px;text-align:center;margin-top:30px;line-height:1.8}
+
+.bar{display:flex;align-items:center;gap:12px;margin:6px 0 16px}
+.bar h2{font-size:30px}
+.back{width:44px;height:44px;border-radius:50%;background:var(--cream);color:var(--ink);font-size:22px;font-weight:700;flex:none}
+.panel{background:var(--c);color:var(--cink);border:3px solid var(--cream);border-radius:28px;padding:20px 18px 22px;box-shadow:-6px 7px 0 rgba(246,239,226,.28)}
+.panel h3{font-size:26px;line-height:1.25;margin-bottom:8px}
+.panel p,.panel li{line-height:1.8;font-size:15px}
+.btn{display:block;width:100%;padding:14px 16px;border-radius:18px;background:var(--btn);color:var(--btnink);font-weight:700;font-size:17px;border:3px solid var(--btn);margin-top:14px;text-align:center}
+.btn.alt{background:transparent;color:var(--cink);border-color:currentColor}
+.btn.good{background:#1f9d6a;border-color:#1f9d6a;color:#fff}
+.btn.bad{background:#d63f35;border-color:#d63f35;color:#fff}
+.btn:active{transform:scale(.98)}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btns .btn{margin-top:10px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 4px;font-weight:600}
+.step{display:flex;align-items:center;gap:12px}
+.step b{min-width:34px;text-align:center;font-size:22px}
+.sb{width:42px;height:42px;border-radius:50%;background:var(--btn);color:var(--btnink);font-size:24px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 2px}
+.chip{padding:7px 14px;border-radius:99px;border:2px solid currentColor;font-size:14px;font-weight:600;opacity:.75}
+.chip.on{background:var(--btn);color:var(--btnink);border-color:var(--btn);opacity:1}
+.lab{font-size:13px;font-weight:600;opacity:.8;margin-top:16px}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.names input,.tn input{width:100%;padding:10px 12px;border-radius:14px;border:2px solid var(--cink);background:rgba(255,255,255,.35);color:var(--cink);font:inherit;font-size:15px}
+.mafia .names input,.mafia .tn input{background:rgba(255,255,255,.08)}
+.names input::placeholder,.tn input::placeholder{color:inherit;opacity:.55}
+.tn{display:grid;gap:8px;margin-top:8px}
+details{margin-top:16px;border-top:2px dashed currentColor;padding-top:12px}
+summary{font-weight:700;cursor:pointer}
+details ul{padding-inline-start:20px;margin-top:8px}
+.big{font-family:var(--disp);font-size:44px;line-height:1.15;text-align:center;margin:14px 0}
+.mid{text-align:center;line-height:1.8}
+.reveal{background:var(--btn);color:var(--btnink);border-radius:22px;padding:22px 16px;text-align:center;margin-top:12px}
+.reveal .big{margin:6px 0}
+.reveal.out{background:#e8513c;color:#fff}
+.timer{font-family:var(--disp);font-size:54px;text-align:center;line-height:1}
+.timer.low{color:#d63f35}
+.card{background:#fff;color:#17131f;border:3px solid #17131f;border-radius:22px;padding:18px 14px;text-align:center;margin:12px 0 4px;box-shadow:-4px 5px 0 rgba(23,19,31,.25)}
+.card .w{font-family:var(--disp);font-size:44px;line-height:1.15}
+.ban{list-style:none;padding:0;margin-top:12px;display:grid;gap:6px}
+.ban li{background:#fde7e4;color:#a32a20;border-radius:10px;padding:6px;font-weight:600;font-size:16px}
+.score{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.score>div{border:2px solid currentColor;border-radius:16px;padding:8px;text-align:center;font-size:14px;font-weight:600}
+.score b{display:block;font-family:var(--disp);font-size:32px;font-weight:400}
+.score .cur{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+.slots{display:grid;gap:8px;margin-top:10px}
+.slot{display:flex;align-items:center;gap:12px;width:100%;text-align:right;background:rgba(255,255,255,.35);border:2px solid var(--cink);border-radius:16px;padding:10px 12px;font-weight:700;font-size:17px}
+.slot i{font-style:normal;font-family:var(--disp);font-size:24px;width:34px;height:34px;border-radius:10px;background:var(--cink);color:var(--c);display:grid;place-items:center;flex:none}
+.slot span{flex:1}
+.slot em{font-style:normal;font-size:13px;opacity:.8}
+.slot.open{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+.slot.miss{opacity:.55}
+.plist{display:grid;gap:8px;margin-top:10px}
+.pl{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:11px 14px;border-radius:16px;border:2px solid currentColor;font-weight:700;text-align:right}
+.pl small{font-weight:500;opacity:.8}
+.pl.dead{opacity:.4;text-decoration:line-through}
+.badge{border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700;background:var(--btn);color:var(--btnink)}
+.badge.m{background:#e8513c;color:#fff}
+.win{background:var(--btn);color:var(--btnink);border-radius:18px;padding:12px;text-align:center;font-weight:700;margin-top:12px}
+.hint{font-size:13px;opacity:.8;line-height:1.7;margin-top:6px}
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:6px}
+.cell{aspect-ratio:1;border-radius:12px;background:var(--btn);color:var(--btnink);font-family:var(--disp);font-size:19px;border:0}
+.cell:disabled{opacity:.22;cursor:default}
+.chip:disabled{opacity:.28;cursor:default;text-decoration:line-through}
+</style>
+
+<script>
+"use strict";
+/* ---------- أدوات ---------- */
+const app=document.getElementById("app");
+const ar=n=>Number(n).toLocaleString("ar-EG",{useGrouping:false});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+let S={},timer=null;
+const stopT=()=>{clearInterval(timer);timer=null};
+function beep(){try{const c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=660;g.gain.value=.2;o.start();setTimeout(()=>{o.stop();c.close()},500)}catch(e){}try{navigator.vibrate&&navigator.vibrate(300)}catch(e){}}
+const mmss=s=>ar(Math.floor(s/60))+":"+ar(String(s%60).padStart(2,"0")).replace(/^٠?(?=.)/,"").padStart(2,"٠");
+const tm=s=>{const m=Math.floor(s/60),r=s%60;return ar(m)+":"+(r<10?"٠":"")+ar(r)};
+
+/* ---------- المحتوى ---------- */
+const BARA={
+ "أكلات":["كبسة","مندي","مطبق","جريش","سليق","شاورما","برجر","بيتزا","فول","حنيني","مظبي","عصيدة","معصوب","سمبوسة"],
+ "أماكن":["مطار","مستشفى","جامعة","مطعم","سوق","ملعب","مسجد","شاطئ","حديقة","فندق","سينما","محطة بنزين","مكتبة","مزرعة"],
+ "حيوانات":["أسد","جمل","صقر","حصان","قطة","دب","بطريق","دلفين","ثعلب","زرافة","تمساح","نعامة","فيل","ذئب"],
+ "مهن":["طبيب","معلم","طيار","مهندس","شرطي","طباخ","حلاق","محامي","سائق","نجار","رسام","مصور","صيدلي","ممرض"],
+ "رياضة":["كرة قدم","كرة سلة","تنس","سباحة","بلياردو","جري","فروسية","ملاكمة","تزلج","رماية","غوص","بادل","كرة طائرة","شطرنج"],
+ "أغراض":["مفتاح","شاحن","ثلاجة","مرآة","مكنسة","سجادة","ساعة","نظارة","شنطة","مظلة","مسواك","دلة","مكيف","تلفزيون"]
+};
+const TOP=[
+ {q:"أشهر الأكلات السعودية",a:["كبسة","مندي","جريش","مطبق","سليق","مفطح","حنيني","مرقوق","عصيدة","هريس"]},
+ {q:"أشهر الأندية العالمية",a:["ريال مدريد","برشلونة","مانشستر يونايتد","ليفربول","بايرن ميونخ","يوفنتوس","ميلان","تشيلسي","أرسنال","باريس سان جيرمان"]},
+ {q:"أشهر ماركات الجوالات",a:["آيفون","سامسونج","هواوي","شاومي","أوبو","فيفو","ون بلس","نوكيا","جوجل بكسل","سوني"]},
+ {q:"أشهر الألعاب الإلكترونية",a:["ماين كرافت","فورتنايت","ببجي","فيفا","جتا","كول أوف ديوتي","روبلوكس","كلاش رويال","أمونج أس","ماريو"]},
+ {q:"أشهر المدن السعودية",a:["الرياض","جدة","مكة","المدينة","الدمام","الخبر","الطائف","أبها","تبوك","بريدة"]},
+ {q:"أشياء تلقاها في كل بيت",a:["تلفزيون","ثلاجة","مكيف","ريموت","سجادة صلاة","دلة","تمر","مبخرة","شاحن","مظلة"]},
+ {q:"أشهر التطبيقات",a:["واتساب","سناب شات","إنستقرام","تيك توك","يوتيوب","إكس","فيسبوك","تلقرام","نتفلكس","سبوتيفاي"]},
+ {q:"أشهر المطاعم والكافيهات",a:["البيك","ماكدونالدز","كنتاكي","ستاربكس","برجر كنج","دومينوز","هارديز","بيتزا هت","صب واي","كودو"]}
+];
+const TABOO=[
+ ["كبسة","رز","لحم","دجاج","سعودي","طبخ"],["مطار","طيارة","سفر","رحلة","مسافر","جواز"],["جوال","اتصال","شاشة","آيفون","رسالة","شاحن"],
+ ["سيارة","سواق","عجلات","بنزين","تسير","مكينة"],["مدرسة","طالب","معلم","فصل","دراسة","حقيبة"],["مستشفى","دكتور","مريض","علاج","ممرض","طوارئ"],
+ ["زواج","عروس","عريس","حفلة","قاعة","فرح"],["قهوة","فنجان","دلة","شاهي","كافيين","مرّة"],["ثلاجة","بارد","تبريد","مطبخ","ثلج","أكل"],
+ ["كرة القدم","ملعب","هدف","لاعب","فريق","حكم"],["البحر","ماء","شاطئ","سباحة","موج","أزرق"],["مكيف","بارد","هواء","صيف","حر","تبريد"],
+ ["صقر","طير","صيد","يطير","جناح","قنص"],["جمل","صحراء","سنام","ركوب","حيوان","إبل"],["عيد","عيدية","فرح","رمضان","ملابس","صلاة"],
+ ["رمضان","صيام","إفطار","سحور","شهر","مدفع"],["حلاق","شعر","مقص","قص","ذقن","صالون"],["ساعة","وقت","يد","دقيقة","عقارب","رقم"],
+ ["نظارة","عين","شمس","عدسة","زجاج","نظر"],["تلفزيون","شاشة","قناة","ريموت","مسلسل","مشاهدة"],["مطر","سحاب","ماء","شتاء","يهطل","سماء"],
+ ["بيتزا","إيطالي","جبن","عجينة","دومينوز","شريحة"],["مصعد","عمارة","طابق","أزرار","فوق","يطلع"],["قطة","حيوان","مواء","شعر","أليف","فأر"],
+ ["حديقة","شجر","أخضر","ورد","تنزه","عشب"],["سوق","بيع","شراء","محل","فلوس","تسوق"],["مدرب","لاعب","فريق","تدريب","نادي","رياضة"]
+].map(a=>({w:a[0],ban:a.slice(1)}));
+const SILENT=["يسوق سيارة","يحلق ذقنه","يطبخ كبسة","يتصل بالجوال","يسبح","ينام","يغسل أسنانه","يركض","يتسلق جبل","يشرب قهوة","يصور سيلفي","يلعب كرة","أسد","جمل","صقر","قرد","بطريق","طيارة","حلاق","دكتور","شرطي","طباخ","معلم","يفتح هدية","يستقبل ضيوف","يلبس غترة","يصلح سيارة","يتزلج","يحمل شنطة ثقيلة","يلعب بلاي ستيشن","يدق مسمار","يمشي على حبل","يسقي زرع","يصطاد سمك","يعزف جيتار","يطفي حريق","يحجز طاولة","يركب حصان","يرمي صنارة","ينتظر الباص"].map(w=>({w,ban:[]}));
+
+const BOARD=[
+ {n:"جغرافيا",q:[["ما عاصمة اليابان؟","طوكيو"],["ما أطول نهر في أفريقيا؟","النيل"],["ما عاصمة كندا؟","أوتاوا"],["ما أكبر محيط في العالم؟","المحيط الهادئ"],["ما أصغر دولة في العالم مساحة؟","الفاتيكان"],["ما أعلى قمة جبل في العالم؟","إيفرست"]],sp:[["ما عاصمة أستراليا؟","كانبرا"],["ما البحر الذي يفصل السعودية عن مصر؟","البحر الأحمر"]]},
+ {n:"علوم",q:[["كم عدد كواكب المجموعة الشمسية؟","ثمانية"],["ما الغاز الذي يحتاجه الإنسان ليتنفس؟","الأكسجين"],["ما أقرب كوكب إلى الشمس؟","عطارد"],["ما الرمز الكيميائي للماء؟","H₂O"],["كم عدد عظام جسم الإنسان البالغ؟","٢٠٦"],["ما أسرع حيوان بري؟","الفهد"]],sp:[["ما أكبر عضو في جسم الإنسان؟","الجلد"],["ما الكوكب الأحمر؟","المريخ"]]},
+ {n:"رياضة",q:[["كم عدد لاعبي فريق كرة القدم داخل الملعب؟","١١ لاعبًا"],["أي دولة استضافت كأس العالم ٢٠٢٢؟","قطر"],["كم مدة المباراة الأساسية في كرة القدم؟","٩٠ دقيقة"],["في أي رياضة تُستخدم الريشة والشبك؟","الريشة الطائرة"],["أي منتخب فاز بكأس العالم ٢٠١٤؟","ألمانيا"],["كم عدد الحلقات في شعار الأولمبياد؟","خمس حلقات"]],sp:[["كم عدد لاعبي كرة السلة داخل الملعب للفريق؟","٥ لاعبين"],["في أي رياضة تُقام بطولة ويمبلدون؟","التنس"]]},
+ {n:"السعودية",q:[["ما عاصمة السعودية؟","الرياض"],["من هو أول ملك للمملكة العربية السعودية؟","الملك عبدالعزيز"],["ما المدينة المعروفة ببوابة الحرمين؟","جدة"],["في أي عام وُحّدت المملكة؟","١٩٣٢م"],["ما أكبر صحراء رملية متصلة في العالم وتقع جنوب السعودية؟","الربع الخالي"],["ما الجبل الذي يقع فيه غار حراء؟","جبل النور"]],sp:[["ما عملة السعودية؟","الريال"],["ما المسجد الموجود في المدينة المنورة؟","المسجد النبوي"]]},
+ {n:"أكل وعامة",q:[["من أي بلد جاءت البيتزا؟","إيطاليا"],["ما الفاكهة التي يُصنع منها الزبيب؟","العنب"],["ما اسم الطبق الياباني من الأرز والسمك؟","السوشي"],["من أي مادة يصنع النحل العسل؟","رحيق الأزهار"],["ما أغلى توابل في العالم سعرًا؟","الزعفران"],["أي بلد يعود إليه أصل شجرة البن؟","إثيوبيا"]],sp:[["ما الخضار التي تدمّع العين عند تقطيعها؟","البصل"],["أي فاكهة يُقال إنها سقطت على رأس نيوتن؟","التفاح"]]},
+ {n:"إسلاميات",q:[["كم عدد أركان الإسلام؟","خمسة"],["ما اسم أول سورة في المصحف؟","الفاتحة"],["كم عدد سور القرآن الكريم؟","١١٤"],["ما أطول سورة في القرآن؟","البقرة"],["من الصحابي الملقّب بسيف الله المسلول؟","خالد بن الوليد"],["ما أول مسجد بُني في الإسلام؟","مسجد قباء"]],sp:[["ما الشهر الهجري الذي يأتي بعد رمضان؟","شوال"],["كم ركعة في صلاة الفجر؟","ركعتان"]]}
+];
+const PTS=[200,200,400,400,600,600];
+
+/* ---------- الألعاب ---------- */
+const ico=(inner)=>`<svg viewBox="0 0 64 64" fill="none" stroke="#17131f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${inner}</svg>`;
+const G={
+ bara:{id:"bara",name:"برا السالفة",c:"#f4c542",ink:"#17131f",btn:"#17131f",btnink:"#f6efe2",
+  desc:"الكل يعرف السالفة إلا واحد. اكشفوه قبل يعرفها.",tags:["٣ لاعبين وأكثر","تصويت"],
+  icon:ico(`<rect x="4" y="10" width="40" height="28" rx="9" fill="#fff"/><path d="M14 38v10l11-10" fill="#fff"/><circle cx="16" cy="24" r="2.5" fill="#17131f"/><circle cx="24" cy="24" r="2.5" fill="#17131f"/><circle cx="32" cy="24" r="2.5" fill="#17131f"/><rect x="36" y="30" width="24" height="20" rx="7" fill="#e8513c"/><text x="48" y="46" font-size="16" font-weight="700" text-anchor="middle" fill="#fff" stroke="none">؟</text>`),
+  rules:["كل اللاعبين يعرفون الكلمة السرية إلا واحد، وهو برا السالفة.","تمرّرون الجوال، وكل واحد يشوف دوره بسرية ويخفيه.","بعدها كل لاعب يسأل اللي بعده سؤال عن الكلمة بدون ما يقولها صريحة.","الجميع يصوّت على من يظنونه برا السالفة.","لو انكشف، يعطونه فرصة أخيرة يخمّن الكلمة."]},
+ top10:{id:"top10",name:"توب ١٠",c:"#3fc3a8",ink:"#17131f",btn:"#17131f",btnink:"#f6efe2",
+  desc:"خمّنوا القائمة. كل ما كانت الإجابة أصعب، نقاطها أكثر.",tags:["فرق","سرعة"],
+  icon:ico(`<rect x="22" y="12" width="20" height="40" rx="3" fill="#e8513c"/><rect x="42" y="26" width="16" height="26" rx="3" fill="#f4c542"/><rect x="4" y="34" width="16" height="18" rx="3" fill="#fff"/><path d="M26 8l6-5 6 5"/>`),
+  rules:["اختاروا فريقين، وكل فريق له دور بمؤقت.","يطلع لكم عنوان قائمة فيها ١٠ إجابات مخفية، مرتبة تقريبًا من الأشهر للأقل شهرة.","اللي يشرح أو يخمّن يقول إجابة، وإذا صحّت تضغطون على خانتها.","نقاط الخانة تساوي رقمها: الخانة ١٠ تعطي ١٠ نقاط، لأنها الأصعب.","الترتيب للتسلية فقط، واتفقوا بينكم عند الاختلاف."]},
+ mafia:{id:"mafia",name:"المافيا",c:"#2b2536",ink:"#f6efe2",btn:"#f6efe2",btnink:"#17131f",cls:"mafia",
+  desc:"الليل يمر بالجولات، والنقاش بصوت عالي. مين القاتل؟",tags:["٥ لاعبين وأكثر","أدوار سرية"],
+  icon:ico(`<ellipse cx="32" cy="46" rx="28" ry="8" fill="#e8513c"/><path d="M16 44c0-16 4-30 16-30s16 14 16 30" fill="#17131f" stroke="#f6efe2"/><path d="M17 40h30" stroke="#f6efe2"/><path d="M52 8a8 8 0 1 0 6 12 7 7 0 0 1-6-12z" fill="#f4c542"/>`),
+  rules:["يتفق الجميع على مقدّم واحد، وهو اللي يمسك الجوال ولا يلعب.","كل لاعب يعرف دوره سرًّا: مافيا، دكتور، محقق، أو مواطن.","في الليل تصحى المافيا وتختار ضحية، والدكتور يحمي واحدًا، والمحقق يسأل عن شخص.","في النهار يناقش الجميع ويصوّتون على من يطلع من اللعبة.","المواطنون يفوزون إذا طلعت المافيا كلها، والمافيا تفوز إذا تساوى عددهم مع البقية."]},
+ taboo:{id:"taboo",name:"قول بس لا تقول",c:"#7b61ff",ink:"#ffffff",btn:"#ffffff",btnink:"#17131f",
+  desc:"وصّف الكلمة لفريقك بدون الكلمات الممنوعة، والوقت يجري.",tags:["فريقين","مؤقت"],
+  icon:ico(`<rect x="4" y="10" width="40" height="28" rx="9" fill="#fff"/><path d="M14 38v10l11-10" fill="#fff"/><circle cx="16" cy="24" r="2.5" fill="#17131f"/><circle cx="24" cy="24" r="2.5" fill="#17131f"/><circle cx="32" cy="24" r="2.5" fill="#17131f"/><circle cx="46" cy="42" r="14" fill="#ff4d6d"/><path d="M38 42h16" stroke="#fff" stroke-width="5"/>`),
+  rules:["فريقين يتناوبون، ولكل دور مؤقت.","واحد من الفريق يشوف الكلمة والكلمات الممنوعة، ويوصّف لفريقه.","ممنوع يقول الكلمة نفسها أو أي كلمة من الممنوعات.","كل كلمة صحيحة تعطي نقطة، وإذا قال كلمة ممنوعة تنخصم نقطة.","التخطي مسموح بدون نقاط، والفريق الأعلى نقاطًا يفوز."]},
+ silent:{id:"silent",name:"ولا كلمة",c:"#ff8a3d",ink:"#17131f",btn:"#17131f",btnink:"#f6efe2",
+  desc:"مثّل اللي على جوالك وفريقك يخمّن، بس ولا كلمة!",tags:["فريقين","تمثيل"],
+  icon:ico(`<circle cx="26" cy="38" r="20" fill="#fff"/><path d="M16 34q4-4 8 0M30 34q4-4 8 0"/><rect x="22" y="42" width="8" height="12" rx="4" fill="#f4c542"/><rect x="38" y="6" width="22" height="16" rx="5" fill="#e8513c"/><path d="M44 11l10 6M54 11l-10 6" stroke="#fff"/>`),
+  rules:["فريقين يتناوبون، ولكل دور مؤقت.","واحد من الفريق يشوف الجملة أو الكلمة ويمثّلها بحركات فقط.","ممنوع الكلام أو الأصوات أو الإشارة لشيء مكتوب.","كل تخمين صحيح يعطي نقطة، والتخطي بدون نقاط.","الفريق الأعلى نقاطًا يفوز."]}
+};
+G.board={id:"board",name:"لوحة التحدي",c:"#4da3ff",ink:"#17131f",btn:"#17131f",btnink:"#f6efe2",
+  desc:"٦ فئات و٣٦ سؤال. فريقين، ووسائل مساعدة تقلب الموازين.",tags:["فريقين","٣٦ سؤال"],
+  icon:ico(`<rect x="6" y="8" width="16" height="16" rx="4" fill="#fff"/><rect x="24" y="8" width="16" height="16" rx="4" fill="#f4c542"/><rect x="42" y="8" width="16" height="16" rx="4" fill="#fff"/><rect x="6" y="26" width="16" height="16" rx="4" fill="#e8513c"/><rect x="24" y="26" width="16" height="16" rx="4" fill="#fff"/><rect x="42" y="26" width="16" height="16" rx="4" fill="#fff"/><rect x="6" y="44" width="16" height="14" rx="4" fill="#fff"/><rect x="24" y="44" width="16" height="14" rx="4" fill="#fff"/><rect x="42" y="44" width="16" height="14" rx="4" fill="#3fc3a8"/>`),
+  rules:["اللوحة فيها ٦ فئات، وكل فئة ٦ أسئلة بنقاط ٢٠٠ و٤٠٠ و٦٠٠.","الأدوار تتناوب بين الفريقين، والفريق صاحب الدور يختار خانة.","اقرأوا السؤال، وبعدها اكشفوا الجواب وحددوا من جاوب صح.","لكل فريق ٣ وسائل مساعدة، تستخدم كل واحدة مرة وحدة: ضاعف النقاط، بدّل السؤال، تلميح.","بعد ما تنتهي الخانات، الفريق الأعلى نقاطًا يفوز."]};
+const ORDER=["bara","top10","mafia","taboo","silent","board"];
+
+/* ---------- التوجيه والعرض ---------- */
+function route(){
+  stopT();
+  const id=location.hash.slice(1);
+  if(G[id]){START[id]()}else{home()}
+}
+addEventListener("hashchange",route);
+function home(){
+  S={};
+  app.innerHTML=`<div class="hero"><h1>استراحة أرينا</h1><p>ست ألعاب جماعية للجلسة. جوال واحد يكفي، وكل اللي تحتاجه أصحابك.</p></div>
+  <div class="list">${ORDER.map(k=>{const g=G[k];return `<button class="tile" data-a="open" data-id="${k}" style="--c:${g.c};${g.id==="mafia"?"color:#f6efe2;border-color:#f6efe2":""}">${g.icon}<span class="tx"><h2>${g.name}</h2><p>${g.desc}</p><span class="tags">${g.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</span></span></button>`}).join("")}</div>
+  <p class="foot">ألعاب للتسلية بين الأصحاب. اختر لعبة وابدأ.</p>`;
+  scrollTo(0,0);
+}
+function shell(g,body){
+  app.innerHTML=`<div class="game ${g.cls||""}" style="--c:${g.c};--cink:${g.ink};--btn:${g.btn};--btnink:${g.btnink}"><div class="bar"><button class="back" data-a="home" aria-label="الرئيسية">→</button><h2>${g.name}</h2></div><div class="panel">${body}</div></div>`;
+  scrollTo(0,0);
+}
+const rules=g=>`<details><summary>طريقة اللعب</summary><ul>${g.rules.map(r=>`<li>${r}</li>`).join("")}</ul></details>`;
+const stepper=(label,k,val)=>`<div class="row"><span>${label}</span><div class="step"><button class="sb" data-a="step" data-k="${k}" data-d="-1" aria-label="أنقص">−</button><b>${ar(val)}</b><button class="sb" data-a="step" data-k="${k}" data-d="1" aria-label="زِد">+</button></div></div>`;
+const chips=(k,opts,cur)=>`<div class="chips">${opts.map(([v,l])=>`<button class="chip ${String(cur)===String(v)?"on":""}" data-a="set" data-k="${k}" data-v="${esc(v)}">${esc(l)}</button>`).join("")}</div>`;
+const nm=i=>(S.names&&S.names[i]&&S.names[i].trim())||("لاعب "+ar(i+1));
+const tnm=i=>(S.tn&&S.tn[i]&&S.tn[i].trim())||(i?"الفريق الثاني":"الفريق الأول");
+const namesBox=n=>`<div class="lab">أسماء اللاعبين (اختياري)</div><div class="names">${Array.from({length:n},(_,i)=>`<input data-nm="${i}" value="${esc((S.names&&S.names[i])||"")}" placeholder="لاعب ${ar(i+1)}" aria-label="اسم اللاعب ${ar(i+1)}" maxlength="14">`).join("")}</div>`;
+
+const A={
+ home(){location.hash=""; if(!location.hash)route()},
+ open(d){location.hash=d.id},
+ step(d){const l=S.lim[d.k];S[d.k]=Math.min(l[1],Math.max(l[0],S[d.k]+Number(d.d)));S.redraw()},
+ set(d){S[d.k]=isNaN(d.v)?d.v:Number(d.v);S.redraw()},
+ tog(d){S[d.k]=!S[d.k];S.redraw()},
+ rfShow(){S.rf.shown=true;rfDraw()},
+ rfNext(){S.rf.i++;S.rf.shown=false;if(S.rf.i>=S.rf.items.length)S.rf.done();else rfDraw()}
+};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const f=A[b.dataset.a];if(f)f(b.dataset)});
+document.addEventListener("input",e=>{const t=e.target;if(t.dataset&&t.dataset.nm!==undefined){S.names[+t.dataset.nm]=t.value}if(t.dataset&&t.dataset.tm!==undefined){S.tn[+t.dataset.tm]=t.value}});
+
+/* ---------- تمرير الجوال وكشف الأدوار ---------- */
+function rfDraw(){
+  const r=S.rf,g=r.g,it=r.items[r.i];
+  if(!r.shown){
+    shell(g,`<p class="mid">لاعب ${ar(r.i+1)} من ${ar(r.items.length)}</p><div class="big">${esc(nm(r.i))}</div><p class="mid">مرّر الجوال إلى ${esc(nm(r.i))}. لا أحد غيره يشوف الشاشة.</p><button class="btn" data-a="rfShow">أنا ${esc(nm(r.i))}، اكشف دوري</button>`);
+  }else{
+    shell(g,`<div class="reveal ${it.cls||""}"><p>${esc(it.label||"")}</p><div class="big">${esc(it.title)}</div><p>${esc(it.sub||"")}</p></div><button class="btn" data-a="rfNext">${r.i===r.items.length-1?"تمام، نبدأ":"فهمت، أخفِ وأمرّر"}</button>`);
+  }
+}
+function revealFlow(g,items,done){S.rf={g,items,i:0,shown:false,done};rfDraw()}
+
+/* ---------- برا السالفة ---------- */
+const START={};
+START.bara=()=>{S={n:5,cat:"all",names:[],lim:{n:[3,12]}};S.redraw=baraSetup;baraSetup()};
+function baraSetup(){
+  const g=G.bara;
+  shell(g,`<h3>جهّزوا الجولة</h3>${stepper("عدد اللاعبين","n",S.n)}${namesBox(S.n)}<div class="lab">الفئة</div>${chips("cat",[["all","كل الفئات"],...Object.keys(BARA).map(k=>[k,k])],S.cat)}<button class="btn" id="go">ابدأ الجولة</button>${rules(g)}`);
+  document.getElementById("go").onclick=baraRound;
+}
+function baraRound(){
+  const g=G.bara,cat=S.cat==="all"?pick(Object.keys(BARA)):S.cat,word=pick(BARA[cat]),out=Math.floor(Math.random()*S.n);
+  S.cat2=cat;S.word=word;S.out=out;
+  const items=Array.from({length:S.n},(_,i)=>i===out?{label:"فئة: "+cat,title:"أنت برا السالفة!",sub:"ما تعرف الكلمة. تابع أسئلتهم وتصرّف كأنك تعرفها.",cls:"out"}:{label:"فئة: "+cat,title:word,sub:"الكلمة السرية. لا تقولها صريحة."});
+  revealFlow(g,items,baraTalk);
+}
+function baraTalk(){
+  const g=G.bara;S.left=300;
+  shell(g,`<h3>وقت الأسئلة</h3><p>كل لاعب يسأل اللاعب اللي بعده سؤال عن الكلمة، بدون ما يقولها. برا السالفة يحاول يجاوب بشكل يمشي معهم.</p><div class="timer" id="tm">${tm(S.left)}</div><button class="btn" id="vote">نصوّت الحين</button>`);
+  timer=setInterval(()=>{S.left--;const t=document.getElementById("tm");if(t){t.textContent=tm(S.left);t.classList.toggle("low",S.left<=30)}if(S.left<=0){stopT();beep();baraVote()}},1000);
+  document.getElementById("vote").onclick=()=>{stopT();baraVote()};
+}
+function baraVote(){
+  const g=G.bara;
+  shell(g,`<h3>مين برا السالفة؟</h3><p>اتفقوا على واحد واضغطوا اسمه.</p><div class="plist">${Array.from({length:S.n},(_,i)=>`<button class="pl" data-i="${i}">${esc(nm(i))}</button>`).join("")}</div>`);
+  app.querySelectorAll(".pl").forEach(b=>b.onclick=()=>baraResult(+b.dataset.i));
+}
+function baraResult(i){
+  const g=G.bara,hit=i===S.out;
+  if(hit){
+    shell(g,`<h3>كشفتوه! ${esc(nm(S.out))} هو برا السالفة</h3><p>بس له فرصة أخيرة: لو خمّن الكلمة السرية يفوز.</p><div class="btns"><button class="btn" id="ok">خمّن الكلمة</button><button class="btn alt" id="no">ما عرفها</button></div>`);
+    document.getElementById("ok").onclick=()=>baraEnd(`فاز ${nm(S.out)}`,`خمّن الكلمة: ${S.word}`);
+    document.getElementById("no").onclick=()=>baraEnd("فازت المجموعة",`الكلمة كانت: ${S.word}`);
+  }else baraEnd(`فاز ${nm(S.out)}`,`غلطتوا. برا السالفة هو ${nm(S.out)} والكلمة: ${S.word}`);
+}
+function baraEnd(t,s){
+  const g=G.bara;
+  shell(g,`<div class="reveal"><div class="big">${esc(t)}</div><p>${esc(s)}</p></div><button class="btn" id="again">جولة جديدة</button><button class="btn alt" data-a="home">الرئيسية</button>`);
+  document.getElementById("again").onclick=baraSetup;
+}
+
+/* ---------- محرك الفرق: بطاقات + توب ١٠ ---------- */
+function teamSetup(g,extra,begin){
+  shell(g,`<h3>الفرق</h3><div class="tn">${[0,1].map(i=>`<input data-tm="${i}" value="${esc(S.tn[i]||"")}" placeholder="${tnm(i)}" aria-label="اسم الفريق ${ar(i+1)}" maxlength="16">`).join("")}</div><div class="lab">مدة كل دور</div>${chips("dur",[[45,"٤٥ ثانية"],[60,"٦٠ ثانية"],[90,"٩٠ ثانية"]],S.dur)}${extra||""}<button class="btn" id="go">ابدأ</button>${rules(g)}`);
+  document.getElementById("go").onclick=begin;
+}
+const scoreBox=()=>`<div class="score">${S.teams.map((s,i)=>`<div class="${i===S.cur?"cur":""}">${esc(tnm(i))}<b>${ar(s)}</b></div>`).join("")}</div>`;
+function ready(g,play){
+  shell(g,`${scoreBox()}<p class="mid">الدور على</p><div class="big">${esc(tnm(S.cur))}</div><p class="mid">${g.id==="top10"?"استعدوا لقائمة جديدة.":"اللي يشرح يمسك الجوال، وفريقه يواجهه. الشاشة ما تنعرض لهم."}</p><button class="btn" id="go">جاهز، ابدأ المؤقت</button><button class="btn alt" id="fin">إنهاء اللعبة</button>`);
+  document.getElementById("go").onclick=play;
+  document.getElementById("fin").onclick=()=>finish(g);
+}
+function finish(g){
+  stopT();
+  const [a,b]=S.teams,w=a===b?"تعادل":"فاز "+tnm(a>b?0:1);
+  shell(g,`${scoreBox()}<div class="reveal"><div class="big">${esc(w)}</div></div><button class="btn" id="again">لعبة جديدة</button><button class="btn alt" data-a="home">الرئيسية</button>`);
+  document.getElementById("again").onclick=()=>START[g.id]();
+}
+function runTimer(onEnd){
+  timer=setInterval(()=>{S.left--;const t=document.getElementById("tm");if(t){t.textContent=tm(S.left);t.classList.toggle("low",S.left<=10)}if(S.left<=0){stopT();beep();onEnd()}},1000);
+}
+function turnEnd(g){
+  stopT();
+  shell(g,`<h3>خلص الوقت</h3><p class="mid">${esc(tnm(S.cur))} جمع ${ar(S.turn)} نقطة هذا الدور.</p>${scoreBox()}${S.after||""}<button class="btn" id="next">الدور التالي</button><button class="btn alt" id="fin">إنهاء اللعبة</button>`);
+  document.getElementById("next").onclick=()=>{S.cur=1-S.cur;ready(g,S.play)};
+  document.getElementById("fin").onclick=()=>finish(g);
+}
+
+/* ---------- قول بس لا تقول + ولا كلمة ---------- */
+function cardStart(id,deck){
+  S={dur:60,tn:[],teams:[0,0],cur:0,deck:shuffle(deck),i:0,lim:{}};
+  const g=G[id];S.redraw=()=>teamSetup(g,"",()=>{S.play=()=>cardPlay(g);ready(g,S.play)});S.redraw();
+}
+START.taboo=()=>cardStart("taboo",TABOO);
+START.silent=()=>cardStart("silent",SILENT);
+function cardPlay(g){
+  S.left=S.dur;S.turn=0;S.after="";
+  cardDraw(g);
+  runTimer(()=>turnEnd(g));
+}
+function cardDraw(g){
+  const c=S.deck[S.i%S.deck.length],taboo=g.id==="taboo";
+  shell(g,`<div class="timer" id="tm">${tm(S.left)}</div>${scoreBox()}<div class="card"><div class="w">${esc(c.w)}</div>${taboo?`<ul class="ban">${c.ban.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>`:`<p class="hint" style="color:#17131f">مثّل بدون كلام أو أصوات</p>`}</div><div class="btns"><button class="btn good" id="ok">صح +١</button><button class="btn alt" id="skip">تخطي</button></div>${taboo?`<button class="btn bad" id="bad">قال كلمة ممنوعة −١</button>`:""}`);
+  const adv=d=>{S.teams[S.cur]+=d;S.turn+=d;S.i++;if(S.i>=S.deck.length){S.deck=shuffle(S.deck);S.i=0}cardDraw(g)};
+  document.getElementById("ok").onclick=()=>adv(1);
+  document.getElementById("skip").onclick=()=>adv(0);
+  const bad=document.getElementById("bad");if(bad)bad.onclick=()=>adv(-1);
+}
+
+/* ---------- توب ١٠ ---------- */
+START.top10=()=>{
+  const g=G.top10;S={dur:60,tn:[],teams:[0,0],cur:0,lim:{},lists:shuffle(TOP),li:0};
+  S.redraw=()=>teamSetup(g,"",()=>{S.play=()=>topPlay(g);ready(g,S.play)});S.redraw();
+};
+function topPlay(g){
+  const L=S.lists[S.li%S.lists.length];S.li++;S.L=L;S.open=Array(10).fill(false);S.left=S.dur;S.turn=0;S.after="";
+  topDraw(g);
+  runTimer(()=>topEnd(g));
+}
+function topDraw(g){
+  const L=S.L;
+  shell(g,`<div class="timer" id="tm">${tm(S.left)}</div>${scoreBox()}<h3 style="margin-top:8px">${esc(L.q)}</h3><p class="hint">اضغط الخانة لما تنقال الإجابة. نقاط الخانة = رقمها.</p><div class="slots">${L.a.map((a,i)=>`<button class="slot ${S.open[i]?"open":""}" data-i="${i}" ${S.open[i]?"disabled":""}><i>${ar(i+1)}</i><span>${S.open[i]?esc(a):"؟"}</span>${S.open[i]?`<em>+${ar(i+1)}</em>`:""}</button>`).join("")}</div><button class="btn alt" id="done">خلصنا القائمة</button>`);
+  app.querySelectorAll(".slot").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;S.open[i]=true;S.teams[S.cur]+=i+1;S.turn+=i+1;if(S.open.every(Boolean)){topEnd(g)}else topDraw(g)});
+  document.getElementById("done").onclick=()=>topEnd(g);
+}
+function topEnd(g){
+  stopT();
+  const L=S.L;
+  S.after=`<div class="slots">${L.a.map((a,i)=>`<div class="slot ${S.open[i]?"open":"miss"}"><i>${ar(i+1)}</i><span>${esc(a)}</span></div>`).join("")}</div>`;
+  turnEnd(g);
+}
+
+/* ---------- المافيا ---------- */
+START.mafia=()=>{S={n:7,m:2,doc:true,det:true,names:[],lim:{n:[5,20],m:[1,6]}};S.redraw=mafiaSetup;mafiaSetup()};
+function mafiaSetup(){
+  const g=G.mafia;
+  S.lim.m=[1,Math.max(1,Math.floor((S.n-1)/2))];S.m=Math.min(Math.max(S.m,1),S.lim.m[1]);
+  shell(g,`<h3>جهّزوا اللعبة</h3><p class="hint">المقدّم هو اللي يمسك الجوال، ولا يُحسب ضمن اللاعبين.</p>${stepper("عدد اللاعبين","n",S.n)}${stepper("عدد المافيا","m",S.m)}<div class="chips"><button class="chip ${S.doc?"on":""}" data-a="tog" data-k="doc">دكتور</button><button class="chip ${S.det?"on":""}" data-a="tog" data-k="det">محقق</button></div>${namesBox(S.n)}<button class="btn" id="go">وزّع الأدوار</button>${rules(g)}`);
+  document.getElementById("go").onclick=mafiaDeal;
+}
+function mafiaDeal(){
+  const g=G.mafia,n=S.n;
+  let roles=[...Array(S.m).fill("m")];if(S.doc&&roles.length<n)roles.push("d");if(S.det&&roles.length<n)roles.push("t");
+  while(roles.length<n)roles.push("c");
+  S.roles=shuffle(roles);S.dead=Array(n).fill(false);
+  const R={m:["مافيا","اقتل بالليل ولا تنكشف."],d:["دكتور","كل ليلة تحمي لاعبًا من القتل."],t:["محقق","كل ليلة تسأل المقدّم عن لاعب: مافيا أو لا."],c:["مواطن","اكشف المافيا بالنقاش والتصويت."]};
+  const mafNames=i=>S.roles.map((r,j)=>r==="m"&&j!==i?nm(j):null).filter(Boolean);
+  const items=S.roles.map((r,i)=>({label:"دورك",title:R[r][0],sub:R[r][1]+(r==="m"&&mafNames(i).length?" زملاؤك: "+mafNames(i).join("، "):""),cls:r==="m"?"out":""}));
+  S.RN={m:"مافيا",d:"دكتور",t:"محقق",c:"مواطن"};
+  revealFlow(g,items,mafiaHost);
+}
+function mafiaHost(){
+  const g=G.mafia,alive=S.roles.map((r,i)=>S.dead[i]?null:r).filter(Boolean),m=alive.filter(r=>r==="m").length,o=alive.length-m;
+  const end=m===0?"فاز المواطنون. طلعت المافيا كلها.":(m>=o?"فازت المافيا. تساوى عددهم مع البقية.":"");
+  shell(g,`<h3>شاشة المقدّم</h3><p class="hint">هذي الشاشة للمقدّم فقط. اضغط اسم من طلع من اللعبة.</p><div class="score"><div>مافيا<b>${ar(m)}</b></div><div>البقية<b>${ar(o)}</b></div></div>${end?`<div class="win">${end}</div>`:""}<div class="plist">${S.roles.map((r,i)=>`<button class="pl ${S.dead[i]?"dead":""}" data-i="${i}"><span>${esc(nm(i))}</span><span class="badge ${r==="m"?"m":""}">${S.RN[r]}</span></button>`).join("")}</div>
+  <details open><summary>سيناريو الجولة</summary><ul><li>الليل: الكل يغمّض عيونه.</li><li>المافيا تصحى وتتفق بالإشارة على ضحية، ثم تنام.</li>${S.doc?"<li>الدكتور يصحى ويشير لمن يحميه، ثم ينام.</li>":""}${S.det?"<li>المحقق يصحى ويسأل عن لاعب، وتجاوبه برأسك، ثم ينام.</li>":""}<li>النهار: الكل يفتح عيونه، وتعلن من مات (إلا إذا انحمى).</li><li>نقاش ثم تصويت، ومن يأخذ أكثر الأصوات يطلع.</li><li>كرروا لين تفوز جهة.</li></ul></details>
+  <button class="btn alt" id="again">لعبة جديدة</button><button class="btn alt" data-a="home">الرئيسية</button>`);
+  app.querySelectorAll(".pl").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;S.dead[i]=!S.dead[i];mafiaHost()});
+  document.getElementById("again").onclick=mafiaSetup;
+}
+
+/* ---------- لوحة التحدي ---------- */
+START.board=()=>{
+  const g=G.board;
+  S={tn:[],teams:[0,0],cur:0,used:{},sp:{},life:[{d:1,s:1,h:1},{d:1,s:1,h:1}],lim:{}};
+  S.redraw=()=>{shell(g,`<h3>الفرق</h3><div class="tn">${[0,1].map(i=>`<input data-tm="${i}" value="${esc(S.tn[i]||"")}" placeholder="${tnm(i)}" aria-label="اسم الفريق ${ar(i+1)}" maxlength="16">`).join("")}</div><p class="hint">٣٦ سؤال بين فريقين. لكل فريق ٣ وسائل مساعدة.</p><button class="btn" id="go">ابدأ</button>${rules(g)}`);document.getElementById("go").onclick=boardDraw};
+  S.redraw();
+};
+function boardDraw(){
+  const g=G.board;
+  if(Object.keys(S.used).length>=36)return finish(g);
+  shell(g,`${scoreBox()}<p class="hint">الدور على ${esc(tnm(S.cur))}. اختاروا خانة.</p>${BOARD.map((c,ci)=>`<div class="lab">${c.n}</div><div class="tiles">${PTS.map((p,i)=>{const u=S.used[ci+"-"+i];return `<button class="cell" data-c="${ci}" data-i="${i}" ${u?"disabled":""} aria-label="${c.n} ${p}">${u?"":ar(p)}</button>`}).join("")}</div>`).join("")}<button class="btn alt" id="fin">إنهاء اللعبة</button>`);
+  app.querySelectorAll(".cell").forEach(b=>b.onclick=()=>{const ci=+b.dataset.c,i=+b.dataset.i;S.q={ci,i,key:ci+"-"+i,pts:PTS[i],qa:BOARD[ci].q[i],dbl:false,show:false,hint:false};askDraw()});
+  document.getElementById("fin").onclick=()=>finish(g);
+}
+function askDraw(){
+  const g=G.board,q=S.q,L=S.life[S.cur],pts=q.pts*(q.dbl?2:1),ans=q.qa[1],noSp=(S.sp[q.ci]||0)>=BOARD[q.ci].sp.length;
+  const hint=`تبدأ بحرف «${esc(ans.trim()[0])}» وعدد حروفها ${ar(ans.replace(/\s/g,"").length)}`;
+  shell(g,`${scoreBox()}<p class="mid">${BOARD[q.ci].n} · ${ar(pts)} نقطة${q.dbl?" (مضاعفة)":""}</p><div class="card"><div class="w" style="font-size:28px;line-height:1.6">${esc(q.qa[0])}</div>${q.hint?`<p class="hint" style="color:#17131f">تلميح: ${hint}</p>`:""}</div>${q.show?`<div class="reveal"><p>الجواب</p><div class="big" style="font-size:34px">${esc(ans)}</div></div><div class="btns"><button class="btn good" data-w="0">صح لـ${esc(tnm(0))}</button><button class="btn good" data-w="1">صح لـ${esc(tnm(1))}</button></div><button class="btn alt" data-w="-1">ما أحد جاوب</button>`:`<p class="hint">وسائل ${esc(tnm(S.cur))}، كل واحدة مرة وحدة:</p><div class="chips"><button class="chip on" id="ld" ${L.d?"":"disabled"}>ضاعف النقاط</button><button class="chip on" id="ls" ${L.s&&!noSp?"":"disabled"}>بدّل السؤال</button><button class="chip on" id="lh" ${L.h&&!q.hint?"":"disabled"}>تلميح</button></div><button class="btn" id="rev">اكشف الجواب</button>`}`);
+  const on=(id,f)=>{const e=document.getElementById(id);if(e)e.onclick=f};
+  on("ld",()=>{L.d=0;q.dbl=true;askDraw()});
+  on("ls",()=>{L.s=0;q.qa=BOARD[q.ci].sp[S.sp[q.ci]||0];S.sp[q.ci]=(S.sp[q.ci]||0)+1;q.hint=false;askDraw()});
+  on("lh",()=>{L.h=0;q.hint=true;askDraw()});
+  on("rev",()=>{q.show=true;askDraw()});
+  app.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{const w=+b.dataset.w;if(w>=0)S.teams[w]+=pts;S.used[q.key]=1;S.cur=1-S.cur;boardDraw()});
+}
+
+route();
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: istiraha-arena
+    runtime: node
+    plan: free
+    buildCommand: echo ok
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ADMIN_KEY
+        generateValue: true
+      - key: SUPABASE_URL
+        value: https://mafvgilepzarmxbtbjxd.supabase.co
+      - key: SUPABASE_KEY
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false

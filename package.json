@@ -1,0 +1,9 @@
+{
+  "name": "rest-games-pro",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ألعاب الاستراحة مع حسابات وأكواد تفعيل لمرة واحدة",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}

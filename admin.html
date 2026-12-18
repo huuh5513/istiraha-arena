@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>إدارة الأكواد</title>
+<style>
+:root{--bg:#15121d;--cream:#f6efe2;--ink:#17131f;--yellow:#f4c542;--muted:#a79fb8;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--cream);font-family:"Readex Pro",system-ui,sans-serif;padding:16px;max-width:760px;margin:0 auto;line-height:1.7}
+h1{font-size:26px;margin:8px 0 14px}
+.card{background:#211c2c;border:2px solid #3a3249;border-radius:18px;padding:14px;margin-bottom:14px}
+input{padding:10px 12px;border-radius:12px;border:2px solid #3a3249;background:#15121d;color:var(--cream);font:inherit;min-width:0}
+button{padding:9px 14px;border-radius:12px;border:0;background:var(--yellow);color:var(--ink);font:600 14px inherit;cursor:pointer}
+button.alt{background:transparent;color:var(--cream);border:2px solid #3a3249}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+.wrap{overflow-x:auto}
+th,td{text-align:right;padding:8px 6px;border-bottom:1px solid #3a3249;white-space:nowrap}
+td.c{font-family:ui-monospace,monospace;direction:ltr;text-align:left}
+.st{border-radius:99px;padding:1px 10px;font-size:12px;font-weight:600}
+.st.new{background:#1f9d6a}.st.used{background:#7b61ff}.st.rev{background:#d63f35}
+#msg{color:var(--yellow);min-height:24px}
+:focus-visible{outline:3px solid var(--cream);outline-offset:2px}
+</style>
+</head>
+<body>
+<h1>إدارة الأكواد</h1>
+<div class="card">
+  <label for="key">مفتاح الإدارة (ADMIN_KEY)</label>
+  <div class="row"><input id="key" type="password" autocomplete="off" style="flex:1"><button id="load">دخول</button></div>
+  <div id="msg" role="status"></div>
+</div>
+<div class="card" id="gen" hidden>
+  <div class="row"><label for="n">عدد الأكواد</label><input id="n" type="number" min="1" max="500" value="10" style="width:90px"><label for="note">ملاحظة</label><input id="note" placeholder="مثلًا: دفعة ديسمبر" style="flex:1"><button id="go">ولّد</button></div>
+  <div class="row"><button class="alt" id="copyNew">انسخ الأكواد غير المستخدمة</button><button class="alt" id="csv">نزّل CSV</button></div>
+</div>
+<div class="card" id="list" hidden>
+  <p id="sum"></p>
+  <div class="wrap"><table><thead><tr><th>الكود</th><th>الحالة</th><th>الحساب</th><th>ملاحظة</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+</div>
+<script>
+const $=i=>document.getElementById(i);let key="",data=[];
+const api=async(u,b)=>{const r=await fetch(u,{method:b?"POST":"GET",headers:{"x-admin-key":key,"Content-Type":"application/json"},body:b?JSON.stringify(b):undefined});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||"خطأ");return d};
+const say=t=>$("msg").textContent=t;
+function draw(){
+  const st=c=>c.revoked?["موقوف","rev"]:c.usedBy?["مفعّل","used"]:["غير مستخدم","new"];
+  $("sum").textContent=`الإجمالي ${data.length} · غير مستخدم ${data.filter(c=>!c.usedBy&&!c.revoked).length} · مفعّل ${data.filter(c=>c.usedBy).length}`;
+  const tb=$("rows");tb.textContent="";
+  for(const c of data.slice().reverse()){
+    const tr=document.createElement("tr"),[l,k]=st(c);
+    const cell=(t,cls)=>{const td=document.createElement("td");td.textContent=t;if(cls)td.className=cls;tr.appendChild(td);return td};
+    cell(c.code,"c");const s=cell("");const b=document.createElement("span");b.className="st "+k;b.textContent=l;s.appendChild(b);
+    cell(c.usedBy||"-");cell(c.note||"");
+    const a=cell("");
+    const btn=(t,f)=>{const x=document.createElement("button");x.className="alt";x.textContent=t;x.onclick=f;x.style.marginInlineStart="4px";a.appendChild(x)};
+    btn(c.revoked?"فعّل":"أوقف",async()=>{try{await api("/admin/api/revoke",{code:c.code});load()}catch(e){say(e.message)}});
+    if(c.usedBy)btn("حرّر الكود",async()=>{if(confirm("يفصل الكود عن الحساب ويرجعه غير مستخدم. متأكد؟"))try{await api("/admin/api/free",{code:c.code});load()}catch(e){say(e.message)}});
+    tb.appendChild(tr);
+  }
+}
+async function load(){try{data=await api("/admin/api/codes");$("gen").hidden=$("list").hidden=false;say("");draw()}catch(e){say(e.message)}}
+$("load").onclick=()=>{key=$("key").value;load()};
+$("go").onclick=async()=>{try{const d=await api("/admin/api/gen",{n:$("n").value,note:$("note").value});await load();say("تم توليد "+d.codes.length+" كود. تجدها في أول الجدول.");await navigator.clipboard.writeText(d.codes.join("\n")).then(()=>say("تم توليد "+d.codes.length+" كود ونسخها للحافظة.")).catch(()=>{})}catch(e){say(e.message)}};
+$("copyNew").onclick=()=>navigator.clipboard.writeText(data.filter(c=>!c.usedBy&&!c.revoked).map(c=>c.code).join("\n")).then(()=>say("تم النسخ.")).catch(()=>say("تعذّر النسخ."));
+$("csv").onclick=()=>{const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';const t="\ufeff"+["code,status,account,note,created"].concat(data.map(c=>[c.code,c.revoked?"revoked":c.usedBy?"used":"new",c.usedBy||"",c.note||"",c.created].map(q).join(","))).join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/csv"}));a.download="codes.csv";a.click()};
+</script>
+</body>
+</html>
