@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كلمة اليوم — لعبة مجانية | استراحة أرينا</title>
+<meta name="description" content="خمّن كلمة اليوم من ٥ حروف في ٦ محاولات. لعبة عربية مجانية جديدة كل يوم من استراحة أرينا.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffd84d%22/%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23ff9d4d%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ff5f9a%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon%20points%3D%2232%2C3%2057%2C17.5%2057%2C46.5%2032%2C61%207%2C46.5%207%2C17.5%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%23f6efe2%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M39%2019.5a14%2014%200%201%200%200%2025a11.2%2011.2%200%201%201%200-25z%22%20fill%3D%22%2317131f%22/%3E%3Ccircle%20cx%3D%2243.5%22%20cy%3D%2225%22%20r%3D%223%22%20fill%3D%22%23f6efe2%22/%3E%3Ccircle%20cx%3D%2221%22%20cy%3D%2252%22%20r%3D%220%22%20/%3E%3C/svg%3E"><meta name="theme-color" content="#120f1a">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120f1a;--cream:#f6efe2;--ink:#17131f;--yellow:#f4c542;--green:#3ec97a;--orange:#ff9d4d;--gray:#3a3447;--disp:"Lalezar","Readex Pro",sans-serif;--body:"Readex Pro",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--cream);font-family:var(--body);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:0 12px 24px;position:relative}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 40% at 85% 0%,rgba(255,122,168,.25),transparent 70%),radial-gradient(50% 40% at 5% 30%,rgba(110,198,255,.16),transparent 70%)}
+header{width:100%;max-width:480px;display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--cream);font-family:var(--disp);font-size:22px}
+.brand img{width:34px;height:34px}
+.back{font-size:14px;color:var(--yellow);text-decoration:none;font-weight:600}
+h1{font-family:var(--disp);font-weight:400;font-size:38px;margin:4px 0 0}
+.sub{opacity:.75;font-size:14px;margin-bottom:12px}
+#board{display:grid;gap:6px;margin:6px 0 14px}
+.row{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.t{width:clamp(48px,14vw,60px);aspect-ratio:1;border:2px solid #5a5370;border-radius:12px;display:grid;place-items:center;font:700 28px var(--body);background:rgba(246,239,226,.04);transition:transform .15s}
+.t.f{border-color:var(--cream);transform:scale(1.06)}
+.t.g{background:var(--green);border-color:var(--green);color:var(--ink)}
+.t.o{background:var(--orange);border-color:var(--orange);color:var(--ink)}
+.t.x{background:var(--gray);border-color:var(--gray)}
+.row.shake{animation:sh .4s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+#kb{width:100%;max-width:480px;display:grid;gap:6px}
+.kr{display:flex;gap:5px;justify-content:center}
+.k{flex:1;max-width:44px;min-width:0;height:48px;border:0;border-radius:10px;background:#4a4360;color:var(--cream);font:700 18px var(--body);cursor:pointer}
+.k.w{max-width:70px;flex:1.6;font-size:14px}
+.k.g{background:var(--green);color:var(--ink)}.k.o{background:var(--orange);color:var(--ink)}.k.x{background:#25202f;opacity:.7}
+#msg{min-height:26px;font-weight:700;color:var(--yellow);margin-bottom:6px}
+.card{display:none;width:100%;max-width:420px;margin-top:14px;padding:18px;border:3px solid var(--cream);border-radius:24px;background:rgba(246,239,226,.06);text-align:center}
+.card.show{display:block}
+.card h2{font-family:var(--disp);font-weight:400;font-size:30px}
+.st{display:flex;justify-content:space-around;margin:12px 0}
+.st b{display:block;font:400 28px var(--disp);color:var(--yellow)}
+.btn{display:inline-block;padding:12px 24px;border-radius:99px;border:3px solid var(--cream);background:linear-gradient(135deg,#ffd84d,#ff9d4d);color:var(--ink);font:700 16px var(--body);text-decoration:none;cursor:pointer;margin:4px}
+.btn.alt{background:transparent;color:var(--cream)}
+small{opacity:.7}
+</style></head><body>
+<header><a class="brand" href="/"><img src="/logo.svg" alt="">استراحة أرينا</a><a class="back" href="/">← الرئيسية</a></header>
+<h1>كلمة اليوم</h1><div class="sub">خمّن كلمة من ٥ حروف في ٦ محاولات • لعبة مجانية جديدة كل يوم</div>
+<div id="msg"></div><div id="board"></div><div id="kb"></div>
+<div class="card" id="end"><h2 id="et"></h2><p id="ew"></p>
+<div class="st"><div><b id="s1">0</b><small>لعبت</small></div><div><b id="s2">0</b><small>فوز</small></div><div><b id="s3">0</b><small>تتابع</small></div></div>
+<button class="btn" id="share">شارك نتيجتك</button><a class="btn alt" href="/">العب ٦ ألعاب جماعية</a>
+<p style="margin-top:10px"><small>كلمة جديدة بعد <span id="cd"></span></small></p></div>
+<script>
+const W=["مروحة", "نعناع", "ميزان", "بوصلة", "مفتاح", "نعامة", "حاسوب", "خريطة", "بحيرة", "طاووس", "صنوبر", "دجاجة", "ياقوت", "تفاحة", "مدرسة", "سنونو", "ثلاجة", "حقيبة", "قرنفل", "مصباح", "فراشة", "بطيخة", "شوربة", "مكتبة", "دلفين", "ضيافة", "زرافة", "طيارة", "مزرعة", "حجارة", "كمثري", "عصفور", "سيارة", "نظارة", "ليمون", "حمامة", "عاصفة", "سفينة", "جوافة", "نافذة", "حديقة", "شاهين", "جزيرة", "طاولة", "غسالة"];
+const KB=["ضصثقفغعهخحج","شسيبلاتنمكط","ةورزدذظ"];
+const N=s=>s.replace(/[أإآ]/g,"ا").replace(/ى/g,"ي");
+const day=Math.floor((Date.now()+3*3600e3)/864e5);
+const ans=W[day%W.length];
+const KEY="dly"+day, SK="dlst";
+let st=JSON.parse(localStorage.getItem(KEY)||'{"g":[],"done":false,"win":false}');
+let cur="";
+const board=document.getElementById("board"),kb=document.getElementById("kb");
+for(let r=0;r<6;r++){const d=document.createElement("div");d.className="row";for(let c=0;c<5;c++){const t=document.createElement("div");t.className="t";d.appendChild(t)}board.appendChild(d)}
+const keys={};
+KB.forEach((row,i)=>{const d=document.createElement("div");d.className="kr";
+ if(i==2){const e=document.createElement("button");e.className="k w";e.textContent="إدخال";e.onclick=submit;d.appendChild(e)}
+ [...row].forEach(ch=>{const b=document.createElement("button");b.className="k";b.textContent=ch;b.onclick=()=>add(ch);keys[ch]=b;d.appendChild(b)});
+ if(i==2){const e=document.createElement("button");e.className="k w";e.textContent="⌫";e.onclick=del;d.appendChild(e)}
+ kb.appendChild(d)});
+function score(g){const r=Array(5).fill("x"),a=[...ans],u=Array(5).fill(false);
+ for(let i=0;i<5;i++)if(g[i]==a[i]){r[i]="g";u[i]=true}
+ for(let i=0;i<5;i++)if(r[i]!="g"){const j=a.findIndex((c,k)=>c==g[i]&&!u[k]&&r[k]!="g");if(j>-1){r[i]="o";u[j]=true}}
+ return r}
+function paint(){for(let r=0;r<6;r++){const row=board.children[r];
+ const g=st.g[r];for(let c=0;c<5;c++){const t=row.children[c];t.className="t";
+  if(g){t.textContent=g[c];t.classList.add(score(g)[c])}
+  else if(r==st.g.length&&!st.done){t.textContent=cur[c]||"";if(cur[c])t.classList.add("f")}else t.textContent=""}}
+ const rank={x:1,o:2,g:3},best={};
+ st.g.forEach(g=>score(g).forEach((s,i)=>{if(!best[g[i]]||rank[s]>rank[best[g[i]]])best[g[i]]=s}));
+ for(const ch in keys)keys[ch].className="k"+(best[ch]?" "+best[ch]:"")}
+function msg(t){const m=document.getElementById("msg");m.textContent=t;setTimeout(()=>m.textContent="",1800)}
+function add(ch){if(st.done||cur.length>=5)return;cur+=ch;paint()}
+function del(){if(st.done)return;cur=cur.slice(0,-1);paint()}
+function submit(){if(st.done)return;if(cur.length<5){board.children[st.g.length].classList.add("shake");setTimeout(()=>board.children[st.g.length].classList.remove("shake"),400);return msg("الكلمة ٥ حروف")}
+ st.g.push(cur);const win=cur==ans;cur="";
+ if(win||st.g.length==6){st.done=true;st.win=win;stats(win)}
+ localStorage.setItem(KEY,JSON.stringify(st));paint();if(st.done)end()}
+function stats(win){const s=JSON.parse(localStorage.getItem(SK)||'{"p":0,"w":0,"s":0,"l":0}');s.p++;if(win){s.w++;s.s=(s.l==day-1||s.l==day)?s.s+1:1;s.l=day}else s.s=0;localStorage.setItem(SK,JSON.stringify(s))}
+function end(){const s=JSON.parse(localStorage.getItem(SK)||'{"p":0,"w":0,"s":0}');
+ document.getElementById("end").classList.add("show");
+ document.getElementById("et").textContent=st.win?"🎉 ممتاز! عرفتها":"😅 حظ أوفر";
+ document.getElementById("ew").textContent="الكلمة: "+ans;
+ s1.textContent=s.p;s2.textContent=s.w;s3.textContent=s.s;tick()}
+function tick(){const n=Date.now()+3*3600e3,left=864e5-(n%864e5),h=Math.floor(left/36e5),m=Math.floor(left%36e5/6e4);document.getElementById("cd").textContent=h+" ساعة و "+m+" دقيقة"}
+document.getElementById("share").onclick=()=>{const sq={g:"🟩",o:"🟧",x:"⬛"};
+ const t="استراحة أرينا — كلمة اليوم "+(st.win?st.g.length:"X")+"/6\n"+st.g.map(g=>score(g).map(x=>sq[x]).join("")).join("\n")+"\n"+location.origin+"/daily";
+ if(navigator.share)navigator.share({text:t}).catch(()=>{});else navigator.clipboard.writeText(t).then(()=>msg("تم النسخ"))};
+document.addEventListener("keydown",e=>{if(e.key=="Enter")submit();else if(e.key=="Backspace")del();else{const c=N(e.key);if(keys[c])add(c)}});
+paint();if(st.done)end();setInterval(tick,30000);
+</script></body></html>
