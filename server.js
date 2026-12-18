@@ -102,6 +102,7 @@ const server = http.createServer(async (req, res) => {
       const s = sessionOf(req);
       return send(res, 200, s ? (isActive(s) ? page("game.html") : page("gate.html")) : page("home.html"), "text/html; charset=utf-8");
     }
+    if (req.method === "GET" && url === "/play" && process.env.OPEN_PLAY !== "0") return send(res, 200, page("game.html"), "text/html; charset=utf-8");
     if (req.method === "GET" && url === "/daily") return send(res, 200, page("daily.html"), "text/html; charset=utf-8");
     if (req.method === "GET" && (url === "/logo.svg" || url === "/favicon.ico")) return send(res, 200, page("logo.svg"), "image/svg+xml");
     if (req.method === "GET" && url === "/robots.txt") return send(res, 200, "User-agent: *\nAllow: /\nDisallow: /admin\nSitemap: https://" + req.headers.host + "/sitemap.xml\n", "text/plain; charset=utf-8");
