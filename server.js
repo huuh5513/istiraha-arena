@@ -58,6 +58,8 @@ const ALPH = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // 32 حرفًا بدون ال�
 const newCode = () => { let c = ""; for (const b of crypto.randomBytes(12)) c += ALPH[b % 32]; return c; };
 const fmt = c => c.match(/.{1,4}/g).join("-");
 const page = f => fs.readFileSync(path.join(PUB, f));
+const ADS = /^ca-pub-\d{10,20}$/.test(process.env.ADSENSE_CLIENT || "") ? process.env.ADSENSE_CLIENT : "";
+const adPage = f => { const b = page(f); return ADS ? Buffer.from(b.toString().replace("</head>", '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + ADS + '" crossorigin="anonymous"></script></head>')) : b; };
 const hashPass = (p, salt) => crypto.scryptSync(p, salt, 32).toString("hex");
 const userKey = u => String(u || "").trim().toLowerCase();
 
@@ -100,11 +102,12 @@ const server = http.createServer(async (req, res) => {
   try {
     if (req.method === "GET" && (url === "/" || url === "/index.html")) {
       const s = sessionOf(req);
-      return send(res, 200, s ? (isActive(s) ? page("game.html") : page("gate.html")) : page("home.html"), "text/html; charset=utf-8");
+      return send(res, 200, s ? (isActive(s) ? page("game.html") : page("gate.html")) : adPage("home.html"), "text/html; charset=utf-8");
     }
-    if (req.method === "GET" && url === "/play" && process.env.OPEN_PLAY !== "0") return send(res, 200, page("game.html"), "text/html; charset=utf-8");
-    if (req.method === "GET" && url === "/privacy") return send(res, 200, page("privacy.html"), "text/html; charset=utf-8");
-    if (req.method === "GET" && url === "/daily") return send(res, 200, page("daily.html"), "text/html; charset=utf-8");
+    if (req.method === "GET" && url === "/play" && process.env.OPEN_PLAY !== "0") return send(res, 200, adPage("game.html"), "text/html; charset=utf-8");
+    if (req.method === "GET" && url === "/ads.txt") return send(res, ADS ? 200 : 404, ADS ? "google.com, pub-" + ADS.slice(7) + ", DIRECT, f08c47fec0942fa0\n" : "not found", "text/plain; charset=utf-8");
+    if (req.method === "GET" && url === "/privacy") return send(res, 200, adPage("privacy.html"), "text/html; charset=utf-8");
+    if (req.method === "GET" && url === "/daily") return send(res, 200, adPage("daily.html"), "text/html; charset=utf-8");
     if (req.method === "GET" && (url === "/logo.svg" || url === "/favicon.ico")) return send(res, 200, page("logo.svg"), "image/svg+xml");
     if (req.method === "GET" && url === "/robots.txt") return send(res, 200, "User-agent: *\nAllow: /\nDisallow: /admin\nSitemap: https://" + req.headers.host + "/sitemap.xml\n", "text/plain; charset=utf-8");
     if (req.method === "GET" && url === "/sitemap.xml") return send(res, 200, '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://' + req.headers.host + '/</loc></url><url><loc>https://' + req.headers.host + '/daily</loc></url><url><loc>https://' + req.headers.host + '/play</loc></url><url><loc>https://' + req.headers.host + '/privacy</loc></url></urlset>', "application/xml");
