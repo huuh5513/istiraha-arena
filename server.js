@@ -22,7 +22,8 @@ if (!fs.existsSync(F.codes)) fs.writeFileSync(F.codes, JSON.stringify(seedCodes(
 let codes = load(F.codes), accounts = load(F.accounts);
 const write = (f, v) => { fs.writeFileSync(f + ".tmp", JSON.stringify(v, null, 1)); fs.renameSync(f + ".tmp", f); };
 // تخزين دائم اختياري في Supabase (جدول kv: key text primary key, value jsonb)
-const SB_URL = (process.env.SUPABASE_URL || "").replace(/\/$/, ""), SB_KEY = process.env.SUPABASE_KEY || "";
+const SB_KEY = process.env.SUPABASE_KEY || "", SB_URL = SB_KEY ? (process.env.SUPABASE_URL || "").replace(/\/$/, "") : "";
+if (!SB_URL) console.warn("WARNING: SUPABASE_KEY not set - using temporary local storage");
 const sbH = { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY, "Content-Type": "application/json" };
 async function sbLoad() {
   const r = await fetch(SB_URL + "/rest/v1/kv?select=key,value", { headers: sbH });
